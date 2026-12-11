@@ -1,1 +1,0 @@
-{"id":"959aef7a0a626f055637184e27846c05.250922ed9efa0ff8ee3ca227fef38149","fullName":"Обр_кфкИнтеграция_МО.ОтправитьСообщение_СериализуетЗаголовки [Сервер]","name":"ОтправитьСообщение_СериализуетЗаголовки({\"first\":\"one\",\"second\":\"two\"}, first,one;second,two, Истина)","status":"passed","testResultsByEnv":{"default":"3404967d98fb0f9a53f17d5eccaff4c9"}}

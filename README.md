@@ -1,67 +1,26 @@
-# 1C: Адаптер Kafka — отчёты тестирования
+# 1С: Адаптер Kafka — качество релизов
 
-[![Allure Report](https://img.shields.io/badge/Allure-Report-brightgreen)](https://allurereport.org/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-blue)](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/)
+[Открыть последний отчёт](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/) · [Релизы адаптера](https://github.com/ShadobaAI/kafka-adapter/releases) · [Сборка и проверка отчёта](https://github.com/ShadobaAI/kafka-adapter/blob/main/docs/project/release-ci.md)
 
-Репозиторий хранит опубликованные HTML-отчёты тестирования проекта [1C: Адаптер Kafka](https://github.com/ShadobaAI/kafka-adapter). Отчёты доступны через GitHub Pages.
+Сайт GitHub Pages хранит статические отчёты для конкретных версий адаптера. На странице релиза опубликована ссылка с номером запуска и попытки. В обзоре видны результаты Unit и UI по функциям, покрытие, надёжность, безопасность, сопровождаемость и технический долг. Из разделов тестирования, качества кода и покрытия можно перейти к шагу, правилу, объекту или строке проверенной ревизии.
 
-## Состав отчёта
+В разделе диагностики указаны отсутствующие данные и ссылки на исходные задания CI. Пустой результат не означает успешную проверку. Доступ к исходным логам и скриншотам зависит от прав и срока хранения артефактов GitHub Actions. Для чтения отчёта подключение к SonarQube не требуется.
 
-Для каждого запуска release pipeline публикуются:
+## Адреса и данные
 
-- [Allure UI](https://allurereport.org/) — результаты UI-тестов;
-- [Allure Unit](https://allurereport.org/) — результаты unit-тестов;
-- статический отчёт SonarQube.
+- `/<run_id>-<run_attempt>/` — неизменяемая страница конкретной сборки. Фрагменты URL открывают выбранный тест, замечание или модуль.
+- `/latest/` — переход к старшему по числовому порядку опубликованному запуску и попытке.
+- `report.json` — версия, commit, анализ, проверки, источники, справочник тестов, замечания и построчное покрытие. Ссылки `sources[].details` указывают на файлы шагов. В `rules.json` находятся описания правил, если анализ доступен.
+- Исторические каталоги с отдельными страницами Allure и SonarQube сохраняют старые адреса в пределах политики хранения.
 
-Доступные отчёты публикуются независимо друг от друга, в том числе при аварийном завершении тестов. Для отсутствующего отчёта создаётся страница-заглушка со ссылкой на логи и артефакты запуска CI. Отсутствие отчёта не означает успешного прохождения тестов.
+## Публикация и хранение
 
-## Структура
+Владельцем процесса остаётся [Release / Publish Reports](https://github.com/ShadobaAI/kafka-adapter/blob/main/.github/workflows/release-publish-reports.yml) репозитория адаптера. Отдельный workflow в хранилище не нужен. Pages публикует корень ветки `main` с `.nojekyll`.
 
-- `latest/` — копии отчётов последнего опубликованного запуска;
-- `<run_id>-<run_attempt>/` — отчёты конкретного запуска GitHub Actions.
+Операции с хранилищем выполняются последовательно. Отчёт собирается заново вне хранилища. Повторная запись того же каталога допускается только при совпадении содержимого. `latest/` не содержит копии данных. После успешной проверки опубликованной страницы и JSON конвейер обновляет единственную ссылку в описании релиза.
 
-Внутри каждого каталога запуска расположены:
-
-- `allure-ui/`;
-- `allure-unit/`;
-- `sonar/`.
-
-Примеры ссылок:
-
-```text
-https://shadobaai.github.io/kafka-adapter-tests-reports/<run_id>-<run_attempt>/allure-ui/
-https://shadobaai.github.io/kafka-adapter-tests-reports/<run_id>-<run_attempt>/allure-unit/
-https://shadobaai.github.io/kafka-adapter-tests-reports/<run_id>-<run_attempt>/sonar/
-```
-
-Последние опубликованные отчёты:
-
-- [Все отчёты последнего опубликованного запуска](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/).
-- [Allure UI — интерфейсные тесты](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/allure-ui/).
-- [Allure Unit — модульные тесты](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/allure-unit/).
-- [SonarQube — статический анализ и покрытие](https://shadobaai.github.io/kafka-adapter-tests-reports/latest/sonar/).
-
-## Публикация
-
-Публикацию выполняет вызываемый workflow `Release / Publish Reports` из репозитория [`ShadobaAI/kafka-adapter`](https://github.com/ShadobaAI/kafka-adapter).
-
-Workflow загружает артефакты `allure-ui-report`, `allure-unit-report` и `sonar-static-report`, затем:
-
-1. Копирует доступные отчёты и заглушки для отсутствующих в каталог запуска и в `latest/`. Последний содержит результат последнего завершившего публикацию запуска.
-2. Удаляет отчёты старых запусков, сохраняя последние 30.
-3. Публикует изменения в ветку `main` этого репозитория.
-4. Добавляет ссылки на отчёты в summary workflow и публикует Allure summaries.
-
-Каталоги отчётов генерируются автоматически. Ручные изменения в них будут перезаписаны либо удалены при следующей публикации.
-
-## GitHub Pages
-
-Для репозитория должен быть включён GitHub Pages:
-
-- source: deploy from a branch;
-- branch: `main`;
-- folder: `/ (root)`.
+Сохраняются последние `TEST_REPORTS_KEEP_RUNS=30` каталогов и все отчёты, на которые ещё ссылаются релизы, включая предрелизы. При неполном или неоднозначном списке ссылок удаление пропускается. Служебные файлы и история Git сохраняются. Не редактируйте сгенерированные каталоги вручную.
 
 ## Лицензия
 
-Проект распространяется под лицензией [Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE)

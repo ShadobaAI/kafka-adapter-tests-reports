@@ -1,0 +1,5 @@
+﻿"Ключ","Значение","Режим пароля"
+"client.id","rdkafka","[скрыто]"
+"socket.timeout.ms","60 000","[скрыто]"
+"socket.keepalive.enable","false","[скрыто]"
+"security.protocol","plaintext","[скрыто]"

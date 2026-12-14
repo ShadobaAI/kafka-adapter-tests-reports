@@ -1,0 +1,5 @@
+﻿"Ключ","Значение","Режим пароля"
+"client.id","VA-клиент","[скрыто]"
+"socket.timeout.ms","500","[скрыто]"
+"socket.keepalive.enable","true","[скрыто]"
+"security.protocol","ssl","[скрыто]"
